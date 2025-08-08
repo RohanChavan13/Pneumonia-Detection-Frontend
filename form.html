@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('health-still-life-with-copy-space_23-2148854031.avif') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      height: 100%;
+    }
+
+    .container {
+      margin-left: 40%;
+      height: 130%;
+      width: 100%;
+      max-width: 600px; /* Limits the form to a max width */
+      padding: 40px;
+      background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent background */
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3); /* Orange shadow */
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 128, 0, 0.3); /* Green shadow on hover */
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    legend {
+      font-size: 26px;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input[type="text"], input[type="email"], input[type="number"], input[type="file"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
+      border-color: #ffa500; /* Orange border when focused */
+      outline: none;
+    }
+
+    button {
+      background-color: #28a745; /* Green button */
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      align-self: center;
+    }
+
+    button:hover {
+      background-color: #ff6600; /* Orange button hover */
+    }
+
+    .radio {
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .radio label {
+      font-size: 16px;
+    }
+
+    /* Error Message Styles */
+    .error {
+      color: #ff5e57;
+      font-size: 14px;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    #xray_upload_group {
+      margin-top: 10px;
+    }
+
+    .form-group input[type="radio"] {
+      margin-right: 10px;
+    }
+    .home-button {
+            position: fixed;
+            top: 10%;
+            left: 20px;
+            transform: translateY(-50%);
+            background: #FF6F00;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+        .home-button:hover {
+            background: #2E7D32;
+            color: white;
+        }
+
+  </style>
+</head>
+
+<body>
+  <a href="test.html" class="home-button">🏠 Home</a>
+  <div class="container">
+    <form class="form-horizontal" action=" " id="contact_form">
+      <legend>Contact Us Today!</legend>
+
+      <div class="form-group">
+        <label for="first_name">First Name</label>  
+        <input id="first_name" name="first_name" placeholder="First Name" type="text">
+      </div>
+
+      <div class="form-group">
+        <label for="last_name">Last Name</label> 
+        <input id="last_name" name="last_name" placeholder="Last Name" type="text">
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-Mail</label>  
+        <input id="email" name="email" placeholder="E-Mail Address" type="email">
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>  
+        <input id="age" name="age" placeholder="Age" type="number">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone #</label>  
+        <input id="phone" name="phone" placeholder="(845)555-1212" type="text">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>  
+        <input id="address" name="address" placeholder="Address" type="text">
+      </div>
+
+  
+
+
+      <div class="form-group">
+        <a href=""><button type="submit" class="btn">Submit</button></a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Toggle X-ray upload visibility
+    function toggleXrayUpload() {
+      const xrayYes = document.getElementById('xray_yes');
+      const xrayUploadGroup = document.getElementById('xray_upload_group');
+
+      if (xrayYes.checked) {
+          xrayUploadGroup.style.display = 'block'; // Show the upload field
+      } else {
+          xrayUploadGroup.style.display = 'none'; // Hide the upload field
+      }
+    }
+
+    // Form validation
+    document.getElementById("contact_form").onsubmit = function(event) {
+      event.preventDefault(); // Prevent form submission for validation
+
+      let isValid = true;
+      let errorMessages = [];
+
+      // Get form elements
+      const firstName = document.getElementById("first_name");
+      const lastName = document.getElementById("last_name");
+      const email = document.getElementById("email");
+      const age = document.getElementById("age");
+      const phone = document.getElementById("phone");
+      const address = document.getElementById("address");
+      const xrayAvailable = document.querySelector("input[name='xray_available']:checked");
+
+      // Clear previous error messages
+      document.querySelectorAll(".error").forEach(el => el.remove());
+
+      // First Name validation
+      if (firstName.value.trim() === "") {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "First Name is required.";
+        firstName.parentElement.appendChild(error);
+      }
+
+      // Last Name validation
+      if (lastName.value.trim() === "") {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Last Name is required.";
+        lastName.parentElement.appendChild(error);
+      }
+
+      // Email validation
+      if (email.value.trim() === "") {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Email is required.";
+        email.parentElement.appendChild(error);
+      } else if (!/\S+@\S+\.\S+/.test(email.value)) {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Please enter a valid email address.";
+        email.parentElement.appendChild(error);
+      }
+
+      // Age validation
+      if (age.value.trim() === "" || age.value <= 0) {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Please enter a valid age.";
+        age.parentElement.appendChild(error);
+      }
+
+      // Phone number validation
+      if (phone.value.trim() === "") {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Phone number is required.";
+        phone.parentElement.appendChild(error);
+      }
+
+      // Address validation
+      if (address.value.trim() === "") {
+        isValid = false;
+        const error = document.createElement("div");
+        error.className = "error";
+        error.textContent = "Address is required.";
+        address.parentElement.appendChild(error);
+      }
+
+     
+      // If everything is valid, you can submit the form
+      if (isValid) {
+        alert("Form submitted successfully!");
+        // You can proceed with actual form submission logic here (e.g., sending the data to the server)
+      }
+    }
+  </script>
+</body>
+</html>

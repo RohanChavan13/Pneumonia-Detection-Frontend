@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Awareness</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section id="about">
+        <div class="about-us">
+            <div class="heading">
+                <h2>About Pneumonia</h2>
+            </div> 
+            <div class="mix">  
+                <p>Pneumonia is an infection of the lungs caused by bacteria, viruses, or fungi. It causes inflammation and fluid buildup in the air sacs, making it difficult for oxygen to reach the bloodstream.</p>
+                <p>Symptoms range from mild to severe and can include cough, fever, chills, and breathing difficulties. The most vulnerable groups include infants, older adults, and individuals with health conditions.</p>
+                <p>Pneumonia is a leading cause of hospitalizations, but most cases can be treated successfully.</p>
+                <img id="pnem" src="pneumonia-causes removebg.png" alt="Pneumonia Causes">
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <div class="sub-section1">
+                <h2>Symptoms</h2> 
+                <h3>Symptoms of pneumonia can vary based on age, health condition, and infection type. Common symptoms include:</h3>
+                <ul class="symptoms">
+                    <li>Chest Pain</li>
+                    <li>A Dry Cough</li>
+                    <li>Fatigue</li>
+                    <li>Muscle Pain</li>
+                    <li>Body Weakness</li>
+                    <li>Fever</li>
+                    <li>Headache</li>
+                    <li>Nausea</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="quiz-section">
+        <h2>How Much Do You Know About Pneumonia?</h2>
+        <div class="quiz-container">
+            <p>What is the most common cause of pneumonia?</p>
+            <button onclick="checkAnswer(this, 'Bacteria')">A. Virus</button>
+            <button onclick="checkAnswer(this, 'Bacteria')">B. Bacteria</button>
+            <button onclick="checkAnswer(this, 'Bacteria')">C. Fungi</button>
+            <p id="quiz-feedback"></p>
+        </div>
+    </section>
+
+    <section class="statistics">
+        <h2>Pneumonia in Numbers</h2>
+        <div class="stats-container">
+            <div class="stat">
+                <h3><span id="cases">0</span>+</h3>
+                <p>Annual Cases</p>
+            </div>
+            <div class="stat">
+                <h3><span id="deaths">0</span>+</h3>
+                <p>Deaths per Year</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function checkAnswer(button, correctAnswer) {
+            let feedback = document.getElementById("quiz-feedback");
+            if (button.innerText.includes(correctAnswer)) {
+                feedback.innerHTML = "✅ Correct! Bacteria is the most common cause.";
+                feedback.style.color = "green";
+            } else {
+                feedback.innerHTML = "❌ Incorrect. Try again!";
+                feedback.style.color = "red";
+            }
+        }
+        function animateNumbers(id, target, duration) {
+            let counter = 0;
+            let interval = setInterval(() => {
+                counter += Math.ceil(target / (duration / 50));
+                document.getElementById(id).innerText = counter;
+                if (counter >= target) clearInterval(interval);
+            }, 50);
+        }
+        window.onload = function () {
+            animateNumbers("cases", 2000000, 2000);
+            animateNumbers("deaths", 500000, 2000);
+        };
+    </script>
+
+</body>
+</html>

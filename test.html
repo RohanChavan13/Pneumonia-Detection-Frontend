@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        .symptom-checker {
+            background: url(d9ac9a75-5a46-4546-8195-9d3ceeb38a10.webp) no-repeat center center fixed;
+            background-size: cover;
+            padding: 50px 20px;
+            border-radius: 10px;
+            position: relative;
+            color: #fff;
+        }
+        .symptom-checker::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+        .symptom-checker h2, .symptom-checker p, .symptom-checker input, .symptom-checker button {
+            position: relative;
+            margin-left: 180px;
+            z-index: 1;
+        }
+        .symptom-checker input {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .symptom-checker button {
+            background: #178066;
+            color: white;
+            position: absolute;
+            right: 22.5%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <nav>
+        <div class="container navbar">
+            <h2>HealthCare</h2>
+            <ul>
+                <li><a href="test.html">HOME</a></li>
+                <li><a href="abour2.html">ABOUT</a></li>
+                <li><a href="faq.html">FAQ'S</a></li>
+                <li><a href="form.html">REGISTER</a></li>
+                <li><a href="features.html">FEATURES</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><button id="darkModeToggle" class="toggle-btn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+<section class="stay" id="about">
+    <div class="container flex"> 
+        <div class="text" data-aos="fade-up" data-aos-duration="1000">
+            <header>Revolutionizing Pneumonia.<span>Detection.</span></header>
+            <p>Using CNNs and Web-based UI design to detect Pneumonia disease precisely and accurately.</p>
+           <div class="adjust">
+            <img src="DALL·E 2025-02-27 23.31.25 - A high-quality digital art representation of a pneumonia chest X-ray with an artistic color theme of orange and green. The image should show the lungs.webp" alt="Lung Scan">
+            <a href="form.html"><button class="cta" style="width: 230px; height: 70px; border-radius: 65px; font-size: 25px;margin-left: 150px; margin-top: 150px;">GET STARTED</button></a>
+           </div>
+        </div>
+        <div class="img" data-aos="fade-down" data-aos-duration="2000">
+            <img src="https://i.postimg.cc/ryggSG08/bg.png" alt="Medical Background">
+        </div>
+    </div>
+</section>
+
+<section class="symptom-checker">
+    <h2>Symptom Checker</h2>
+    <input type="text" id="symptom-input" placeholder="Enter symptoms (comma separated)">
+    <button onclick="checkSymptoms()">Check</button>
+    <p id="symptom-result"></p>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title> Health Assistant</title>
+      <style>
+        :root {
+          --primary-color: #2e7d32;
+          --secondary-color: #81c784;
+          --bg-color: #f1f8e9;
+        }
+    
+        #chatbot {
+          width: 350px;
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          font-family: 'Segoe UI', sans-serif;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+          border-radius: 15px;
+          overflow: hidden;
+          display: none;
+        }
+    
+        .chat-header {
+          background: var(--primary-color);
+          color: white;
+          padding: 15px;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+    
+        #chat-window {
+          height: 400px;
+          background: var(--bg-color);
+          padding: 15px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+    
+        .message {
+          max-width: 80%;
+          padding: 10px 15px;
+          border-radius: 20px;
+          animation: fadeIn 0.3s ease;
+        }
+    
+        .user-message {
+          background: var(--primary-color);
+          color :white;
+          align-self: flex-end;
+          border-bottom-right-radius: 5px;
+        }
+    
+        .bot-message {
+          background: black;
+          align-self: flex-start;
+          border-bottom-left-radius: 5px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    
+        #input-area {
+          display: flex;
+          padding: 15px;
+          background: white;
+          
+        }
+    
+        #user-input {
+          flex: 1;
+          padding: 10px;
+          border: 1px solid #ddd;
+          border-radius: 25px;
+          margin-right: 10px;
+          outline: none;
+        }
+    
+        #send-btn {
+          background: var(--primary-color);
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 25px;
+          cursor: pointer;
+          transition: background 0.3s;
+          margin-left: 500px;
+        }
+    
+        #send-btn:hover {
+          background: #1b5e20;
+        }
+    
+        .typing-indicator {
+          display: none;
+          padding: 10px;
+          font-style: italic;
+          color: #666;
+        }
+    
+        .chat-toggle {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: var(--primary-color);
+          color: white;
+          padding: 15px 20px;
+          border-radius: 30px;
+          cursor: pointer;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+    
+        .suggested-questions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px;
+          margin-top: 10px;
+        }
+    
+        .suggested-question {
+          background: var(--secondary-color);
+          color: white;
+          padding: 5px 10px;
+          border-radius: 15px;
+          font-size: 0.9em;
+          cursor: pointer;
+          transition: background 0.3s;
+        }
+    
+        .suggested-question:hover {
+          background: #4caf50;
+        }
+        #send-btn {
+          margin-left: 800px;
+        }
+        
+      </style>
+    </head>
+    <body>
+      <div class="chat-toggle" onclick="toggleChat()">💬 Pneucheck</div>
+      
+      <div id="chatbot">
+        <div class="chat-header" onclick="toggleChat()">
+          <h3>AI Assistant</h3>
+          <span>▲</span>
+        </div>
+        <div id="chat-window">
+          <div class="message bot-message">Welcome! I'm here to help with pneumonia info. Ask me anything!</div>
+          <div class="typing-indicator">Bot is typing...</div>
+        </div>
+       
+        <div id="input-area" style="display: flex; align-items: center; padding: 15px; background: white; position: relative;">
+          <input type="text" id="user-input" placeholder="Type your health concern..." style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 25px; outline: none; margin-right: 65px;">
+          <button id="send-btn" onclick="sendMessage()" style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; transition: background 0.3s; position: absolute; right: 15px;">Send</button>
+      </div>
+      
+      </div>
+    
+      <script>
+        const chatbot = document.getElementById('chatbot');
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const typingIndicator = document.querySelector('.typing-indicator');
+    
+        const responses = [
+          {
+            keywords: ['fever', 'temperature'],
+            answer: "it could be a symptom of pneumonia, especially if it's accompanied by other signs like:Cough with mucus,Shortness of breath so consult doctor"
+          },
+          {
+            keywords: ['back pain', 'backache'],
+            answer: "Apply warm sesame oil, practice yoga, and use turmeric in food to reduce inflammation and pain."
+          },
+          {
+            keywords: ['cough', 'cold'],
+            answer: "If you have a cough and cold, it’s important to monitor your symptoms, as they could sometimes develop into pneumonia. Signs that your cough and cold might be progressing to pneumonia include:Persistent or worsening cough,Fever and chills  so consult doctor"
+          },
+         
+          {
+            keywords: ['default'],
+            answer: "I'm here to help pneumonia info. You can ask about: fever, cough, stress, diabetes, skin care, or other health concerns."
+          }
+        ];
+    
+        function toggleChat() {
+          chatbot.style.display = chatbot.style.display === 'none' ? 'block' : 'none';
+        }
+    
+        function addMessage(message, isUser) {
+          const messageDiv = document.createElement('div');
+          messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+          messageDiv.textContent = message;
+          chatWindow.appendChild(messageDiv);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    
+        function showTyping() {
+          typingIndicator.style.display = 'block';
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    
+        function hideTyping() {
+          typingIndicator.style.display = 'none';
+        }
+    
+        function getBotResponse(userMessage) {
+          const lowerMessage = userMessage.toLowerCase();
+          for (let response of responses) {
+            if (response.keywords.some(keyword => lowerMessage.includes(keyword))) {
+              return response.answer;
+            }
+          }
+          return responses.find(r => r.keywords.includes('default')).answer;
+        }
+    
+        function sendMessage() {
+          const message = userInput.value.trim();
+          if (!message) return;
+    
+          addMessage(message, true);
+          userInput.value = '';
+          
+          showTyping();
+          setTimeout(() => {
+            hideTyping();
+            const response = getBotResponse(message);
+            addMessage(response, false);
+          }, 1500);
+        }
+    
+        userInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') sendMessage();
+        });
+    
+        addMessage("Welcome! Ask about pneumonia elements, basic diseases.", false);
+      </script>
+    </body>
+    </html>
+    
+</section>
+
+<footer>
+    <p>© 2025 HealthCare. All rights reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    
+    const toggle = document.getElementById('darkModeToggle');
+    toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        if(document.body.classList.contains('dark-mode')) {
+            toggle.innerText = '☀️';
+        } else {
+            toggle.innerText = '🌙';
+        }
+    });
+
+   
+    function checkSymptoms() {
+        let input = document.getElementById('symptom-input').value.toLowerCase();
+        let result = document.getElementById('symptom-result');
+
+        const symptomDatabase = {
+            "cough, fever, sore throat": "You may have a common cold or flu. Consult a doctor if symptoms persist.",
+            "shortness of breath, chest pain": "These could be signs of pneumonia or a heart condition. Seek medical help immediately.",
+            "headache, dizziness, nausea": "Possible signs of dehydration or migraine.",
+            "fatigue, weight loss, thirst": "May indicate diabetes. Consider checking your blood sugar levels."
+        };
+
+        let matchedCondition = symptomDatabase[input] || "No exact match found. Please consult a doctor.";
+
+        result.innerText = matchedCondition;
+    }
+</script>
+</body>
+</html>

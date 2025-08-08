@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  
+    .faq-section {
+        text-align: center;
+        margin: 50px auto;
+        max-width: 800px;
+    }
+    .faq-section h2 {
+        font-size: 2.5rem;
+        color: #FF6F00;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .faq {
+        margin: 15px 0;
+        border-radius: 8px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    .faq-question {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.2rem;
+        background: #2E7D32;
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.3s ease-in-out;
+    }
+    .faq-question:hover {
+        background: #FF6F00;
+    }
+    .faq-answer {
+        display: none;
+        padding: 15px;
+        background: #f4f4f4;
+        border-left: 5px solid #2E7D32;
+        font-size: 1.1rem;
+        text-align: left;
+    }
+   
+    .home-button {
+        position: fixed;
+        top: 10%;
+        left: 20px;
+        transform: translateY(-50%);
+        background: #FF6F00;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+    }
+    .home-button:hover {
+        background: #2E7D32;
+        color: white;
+    }
+ 
+.quiz-section {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    margin: 40px auto;
+    max-width: 800px;
+}
+.quiz-container button {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    background: #FF6F00;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, transform 0.2s;
+}
+.quiz-container button:hover {
+    background: #2E7D32;
+    transform: scale(1.1);
+}
+
+
+.statistics {
+    text-align: center;
+    padding: 40px;
+    background: #e3f2fd;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
+    margin: 40px auto;
+}
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+.stat h3 {
+    font-size: 2rem;
+    color: #FF6F00;
+}
+.stat p {
+    font-size: 1.2rem;
+    color: #2E7D32;
+}
+
+
+@media (max-width: 768px) {
+    #about {
+        padding: 20px;
+    }
+    .about-us .heading h2 {
+        font-size: 2rem;
+    }
+    .sub-section1 {
+        width: 100%;
+        padding: 20px;
+    }
+    .symptoms li {
+        font-size: 1rem;
+    }
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #FF6F00;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease-in-out;
+}
+
+.dark-mode-toggle:hover {
+    background: #2E7D32;
+}
+
+
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .faq-section,
+.dark-mode .quiz-section,
+.dark-mode .statistics {
+    background: #1e1e1e;
+    box-shadow: 0px 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .faq-answer {
+    background: #2a2a2a;
+    border-left-color: #FF6F00;
+}
+
+.dark-mode .faq-question {
+    background: #FF6F00;
+}
+
+.dark-mode .faq-question:hover {
+    background: #2E7D32;
+}
+
+.dark-mode .quiz-container button {
+    background: #FF6F00;
+}
+
+.dark-mode .quiz-container button:hover {
+    background: #2E7D32;
+}
+
+.dark-mode .statistics {
+    background: #333;
+}
+
+.dark-mode .stat h3 {
+    color: #FF6F00;
+}
+
+
+    </style>
+<body>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+
+    <a href="test.html" class="home-button">🏠 Home</a>
+  <!-- FAQ Section -->
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+        <button class="faq-question">What causes pneumonia? ➕</button>
+        <p class="faq-answer">Pneumonia is caused by bacteria, viruses, or fungi that infect the lungs.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">How can pneumonia be prevented? ➕</button>
+        <p class="faq-answer">Vaccination, good hygiene, and a healthy lifestyle can help prevent pneumonia.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">What are the symptoms of pneumonia? ➕</button>
+        <p class="faq-answer">Common symptoms include fever, cough, chills, fatigue, chest pain, and difficulty breathing.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">Is pneumonia contagious? ➕</button>
+        <p class="faq-answer">Yes, pneumonia caused by bacteria and viruses can be contagious and spread through coughing, sneezing, or close contact.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">How is pneumonia treated? ➕</button>
+        <p class="faq-answer">Treatment depends on the cause. Bacterial pneumonia is treated with antibiotics, while viral pneumonia often requires rest, fluids, and symptom management.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">Who is at higher risk of pneumonia? ➕</button>
+        <p class="faq-answer">Infants, older adults, smokers, and people with weakened immune systems or chronic illnesses are at higher risk.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">Can pneumonia lead to complications? ➕</button>
+        <p class="faq-answer">Yes, severe pneumonia can lead to complications such as lung abscesses, respiratory failure, or sepsis, especially in vulnerable individuals.</p>
+    </div>
+    <div class="faq">
+        <button class="faq-question">How long does it take to recover from pneumonia? ➕</button>
+        <p class="faq-answer">Recovery varies but typically takes 1-3 weeks for mild cases. Severe cases may require hospitalization and longer recovery times.</p>
+    </div>
+</section>
+
+
+<section class="quiz-section">
+    <h2>How Much Do You Know About Pneumonia?</h2>
+    <div class="quiz-container">
+        <p id="quiz-question">What is the most common cause of pneumonia?</p>
+        <button onclick="checkAnswer(this, 'Bacteria')">A. Virus</button>
+        <button onclick="checkAnswer(this, 'Bacteria')">B. Bacteria</button>
+        <button onclick="checkAnswer(this, 'Bacteria')">C. Fungi</button>
+        <p id="quiz-feedback"></p>
+    </div>
+</section>
+
+<section class="statistics">
+    <h2>Pneumonia in Numbers</h2>
+    <div class="stats-container">
+        <div class="stat">
+            <h3><span id="cases">0</span>+</h3>
+            <p>Annual Cases</p>
+        </div>
+        <div class="stat">
+            <h3><span id="deaths">0</span>+</h3>
+            <p>Deaths per Year</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+            const answer = button.nextElementSibling;
+            const isActive = answer.style.display === 'block';
+            document.querySelectorAll('.faq-answer').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.faq-question').forEach(q => q.innerText = q.innerText.replace('➖', '➕'));
+            if (!isActive) {
+                answer.style.display = 'block';
+                button.innerText = button.innerText.replace('➕', '➖');
+            }
+        });
+    });
+
+    let questions = [
+        {
+            question: "What is the most common cause of pneumonia?",
+            options: ["A. Virus", "B. Bacteria", "C. Fungi"],
+            correct: "Bacteria"
+        },
+        {
+            question: "Which age group is most at risk for pneumonia?",
+            options: ["A. Young Adults", "B. Infants & Elderly", "C. Teenagers"],
+            correct: "Infants & Elderly"
+        },
+        {
+            question: "What is a common symptom of pneumonia?",
+            options: ["A. Joint Pain", "B. Rash", "C. Difficulty Breathing"],
+            correct: "Difficulty Breathing"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function checkAnswer(button, correctAnswer) {
+        let feedback = document.getElementById("quiz-feedback");
+
+        if (button.innerText.includes(correctAnswer)) {
+            feedback.innerHTML = "✅ Correct!";
+            feedback.style.color = "green";
+            score += 10;
+        } else {
+            feedback.innerHTML = "❌ Incorrect.";
+            feedback.style.color = "red";
+        }
+
+        setTimeout(nextQuestion, 1000);
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            let questionData = questions[currentQuestionIndex];
+
+            document.getElementById("quiz-question").innerText = questionData.question;
+            let buttons = document.querySelectorAll(".quiz-container button");
+
+            buttons.forEach((button, index) => {
+                button.innerText = questionData.options[index];
+                button.setAttribute("onclick", `checkAnswer(this, '${questionData.correct}')`);
+            });
+
+            document.getElementById("quiz-feedback").innerText = "";
+        } else {
+            document.querySelector(".quiz-container").innerHTML = `<h3>Your Score: ${score} / 30</h3>`;
+        }
+    }
+
+    function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+  
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("darkMode", "enabled");
+    } else {
+        localStorage.setItem("darkMode", "disabled");
+    }
+}
+
+
+window.onload = function () {
+    if (localStorage.getItem("darkMode") === "enabled") {
+        document.body.classList.add("dark-mode");
+    }
+
+    animateNumbers("cases", 2000000, 2000);
+    animateNumbers("deaths", 500000, 2000);
+};
+
+    function animateNumbers(id, target, duration) {
+        let counter = 0;
+        let interval = setInterval(() => {
+            counter += Math.ceil(target / (duration / 50));
+            document.getElementById(id).innerText = counter;
+            if (counter >= target) clearInterval(interval);
+        }, 50);
+    }
+    window.onload = function () {
+        animateNumbers("cases", 2000000, 2000);
+        animateNumbers("deaths", 500000, 2000);
+    };
+</script>
+</body>
+</html>  
+</body>
+</html>

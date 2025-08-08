@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Our Team</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0fff0;
+            color: black;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            position: relative;
+            width:60%;
+            height:200%;
+            margin: auto;
+            background: white;
+            padding: 140px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border-left: 5px solid #ff8c00;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        h2 {
+            text-align: center;
+            color: #008000;
+            font-size: 50px;
+        }
+
+        .team-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .team-info p {
+            margin: 10px 0;
+            font-size: 40px;
+            color: #ff8c00;
+            padding: 20px;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .back-home a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #008000;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .back-home a:hover {
+            background: #006400;
+        }
+
+        .home-button {
+            position: fixed;
+            top: 10%;
+            left: 20px;
+            transform: translateY(-50%);
+            background: #FF6F00;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .home-button:hover {
+            background: #2E7D32;
+            color: white;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #121212;
+            color: white;
+        }
+
+        .container.dark-mode {
+            background: #1e1e1e;
+            color: white;
+            border-left: 5px solid #ff8c00;
+        }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background: #555;
+        }
+
+    </style>
+</head>
+<body>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+    <a href="test.html" class="home-button">🏠 Home</a>
+    <div class="container">
+        <h2>Contact Our Team</h2>
+        <div class="team-info">
+            <p><strong>Anish Chawla:</strong>anish.chawla24@vit.edu</p>
+            <p><strong>Aastha Chiddarwar:</strong>aastha.chiddarwar24@vit.edu</p>
+            <p><strong>Rohan Chavan:</strong>rohan.chavan24@vit.edu</p>
+            <p><strong>Mandar Chimangunde:</strong> mandar.chimangunde24@vit.edu</p>
+            <p><strong>Vaishnavi Chapparwal:</strong>vaishnavi.chhaparwal24@vit.edu</p>
+            <p><strong>Chetan Mahajan:</strong>chetan.mahajan24@vit.edu</p>
+        </div>
+        
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            document.querySelector(".container").classList.toggle("dark-mode");
+
+            // Change button text based on mode
+            let button = document.querySelector(".dark-mode-toggle");
+            if (document.body.classList.contains("dark-mode")) {
+                button.innerHTML = "☀️ Light Mode";
+            } else {
+                button.innerHTML = "🌙 Dark Mode";
+            }
+        }
+    </script>
+</body>
+</html>
